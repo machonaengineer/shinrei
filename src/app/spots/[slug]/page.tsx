@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { supabaseServer } from '@/lib/supabase';
+import { SpotAccessNotice } from '@/components/SpotAccessNotice';
 import { MapViewDynamic } from '@/components/MapViewDynamic';
 import { ReviewCard } from '@/components/ReviewCard';
 import { CategoryBadge } from '@/components/CategoryBadge';
@@ -231,6 +232,8 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
           />
         </div>
       </header>
+
+      <SpotAccessNotice slug={spot.slug} />
 
       {/* 1. 地図 */}
       <MapViewDynamic
