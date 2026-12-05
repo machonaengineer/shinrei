@@ -1,6 +1,22 @@
 import React from 'react';
 
 export function SpotAccessNotice({ slug }: { slug: string }) {
+  if (slug === '屯田西公園-v4cl5kan') {
+    return (
+      <aside aria-labelledby="tonden-facilities" className="surface-card p-4 space-y-2">
+        <h2 id="tonden-facilities" className="font-semibold text-ink">屯田西公園の施設利用案内</h2>
+        <p className="text-ink-dim">
+          2026年11月3日で、園内の有料施設、無料パークゴルフ場、管理事務所の今季の営業は終了しました。
+          管理者が終了を発表したのはこれらの施設です。
+        </p>
+        <p className="text-sm text-ink-dim">
+          <a className="text-accent underline" href="https://www.shinomiya-zoen.co.jp/midorimirai/news/news-detail.php?id=252">公園管理者の施設別案内</a>
+          （<time dateTime="2026-12-06">2026年12月6日確認</time>）
+        </p>
+      </aside>
+    );
+  }
+
   if (slug !== '尾瀬沼-w4j1a84z') return null;
 
   return (
