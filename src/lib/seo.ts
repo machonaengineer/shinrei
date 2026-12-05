@@ -39,7 +39,7 @@ export function buildMetadata(opts: {
   }
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     robots: opts.noindex ? { index: false, follow: false } : undefined,
