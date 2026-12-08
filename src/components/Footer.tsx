@@ -49,7 +49,7 @@ export function Footer() {
             <NewsletterSignup compact />
           </div>
           <div className="text-xs text-ink-muted">
-            © {new Date().getFullYear()} {SITE_NAME}. 掲載情報はユーザー投稿に基づきます。真偽を保証するものではありません。
+            © {new Date().getFullYear()} {SITE_NAME}. 掲載基準は<Link href="/editorial-policy" className="underline">編集方針</Link>をご覧ください。
           </div>
         </div>
       </div>

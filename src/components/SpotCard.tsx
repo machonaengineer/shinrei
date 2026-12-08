@@ -1,5 +1,6 @@
 'use client';
 
+import { importNote, reviewedImport } from '@/lib/reviewed-imports';
 import Link from 'next/link';
 import type { Spot } from '@/types/spot';
 import { CategoryBadge } from './CategoryBadge';
@@ -51,7 +52,7 @@ export function SpotCard({ spot }: { spot: SpotCardSpot }) {
         </div>
         {spot.description ? (
           <p className="mt-2 text-sm text-ink-dim leading-relaxed">
-            {truncate(spot.description, 90)}
+            {reviewedImport(spot.slug, spot.description) ? importNote : truncate(spot.description, 90)}
           </p>
         ) : null}
         <div className="mt-3 flex items-center justify-between">

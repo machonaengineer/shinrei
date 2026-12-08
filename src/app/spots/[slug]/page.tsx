@@ -1,3 +1,4 @@
+import { importNote, reviewedImport } from '@/lib/reviewed-imports';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -38,8 +39,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return buildMetadata({ title: 'スポットが見つかりません', path: `/spots/${params.slug}`, noindex: true });
   }
   const where = data.country && data.country !== '日本' ? `${data.country} ${data.prefecture}` : data.prefecture;
-  const title = `${data.name}｜${where}の心霊スポット`;
-  const description = `${data.name}は${where}にある心霊・怪談スポットです。噂や口コミ、写真、動画、周辺スポットを確認できます。無断侵入や迷惑行為は行わず、安全に閲覧してください。`;
+  const candidate = reviewedImport(data.slug, data.description);
+  const title = candidate ? data.name : `${data.name}｜${where}の心霊スポット`;
+  const description = candidate ? importNote : `${data.name}は${where}にある心霊・怪談スポットです。噂や口コミ、写真、動画、周辺スポットを確認できます。無断侵入や迷惑行為は行わず、安全に閲覧してください。`;
   // Thin imported spots (no UGC) are noindex'd to avoid scaled-content penalties.
   const indexWorthy = await isIndexWorthySpot(data.id);
   return buildMetadata({
@@ -103,6 +105,8 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
       .limit(6),
   ]);
 
+  const candidate = reviewedImport(spot.slug, spot.description);
+  const overview = candidate ? importNote : spot.description;
   const reviews = reviewsData ?? [];
   const images = imagesData ?? [];
   const videos = videosData ?? [];
@@ -136,7 +140,7 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
       {
         '@type': 'Place',
         name: spot.name,
-        description: spot.description ?? undefined,
+        description: overview ?? undefined,
         address: {
           '@type': 'PostalAddress',
           addressRegion: spot.prefecture,
@@ -222,7 +226,7 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
               prefecture: spot.prefecture,
               city: spot.city,
               category_slug: spot.category_slug,
-              description: spot.description,
+              description: overview,
               scary_score: spot.scary_score,
               review_count: spot.review_count,
               is_entry_prohibited: spot.is_entry_prohibited,
@@ -247,7 +251,8 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
         {spot.address_public && (
           <p className="text-sm text-ink-dim">公開用住所：{spot.address_public}</p>
         )}
-        <p className="text-ink-dim whitespace-pre-wrap leading-relaxed">{spot.description}</p>
+        <p className="text-ink-dim whitespace-pre-wrap leading-relaxed">{overview}</p>
+        {candidate && <p className="text-sm text-ink-dim">現地案内（2026年12月8日確認）：<a className="underline" href={candidate.url}>{candidate.source}</a></p>}
       </section>
 
       {/* 3. 現地写真・投稿写真 */}
@@ -293,7 +298,7 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
         {reviews.length === 0 ? (
           <div className="surface-card p-6 text-center space-y-3">
             <div className="text-ink-dim text-sm">まだ口コミはありません。</div>
-            <div className="text-ink-dim text-xs">最初の体験談・噂を投稿してこのスポットを盛り上げましょう。</div>
+            <div className="text-ink-dim text-xs">公開されると、この欄に投稿者の体験談が表示されます。</div>
             <div className="flex flex-wrap gap-2 justify-center pt-2">
               <Link href={`/spots/${spot.slug}/review`} className="btn-primary text-sm">最初の口コミを書く</Link>
               <Link href={`/spots/${spot.slug}/photo`} className="btn-secondary text-sm">写真を投稿する</Link>
@@ -370,7 +375,7 @@ export default async function SpotDetailPage({ params }: { params: Params }) {
       {/* 8. 通報・削除依頼 */}
       <div className="flex flex-wrap gap-3 text-sm">
         <Link href={`/report?targetType=spot&targetId=${spot.id}`} className="btn-secondary">
-          この投稿を通報する
+          この掲載内容を通報する
         </Link>
         <Link
           href={`/removal-request?targetUrl=${encodeURIComponent(new URL(`/spots/${spot.slug}`, siteUrl()).toString())}`}
