@@ -35,7 +35,7 @@ export default function EditorialPolicyPage() {
           <li>収集対象は：スポット名・国・地域・カテゴリ・緯度経度・関連動画URL</li>
           <li>本文・口コミ・写真は他サイトから一切取り込まない</li>
           <li>公開用説明文は<strong>独自テンプレート</strong>で生成し、断定表現を避ける</li>
-          <li>出典URLは内部管理用に保存し、公開画面には表示しない</li>
+          <li>初期登録データの出典は内部管理しています。確認できた施設の公式情報は、怪談・口コミとは区別してページ内に掲載することがあります。</li>
         </ul>
 
         <h3 className="text-ink font-medium mt-4">2.2 独自記事</h3>
