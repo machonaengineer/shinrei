@@ -54,7 +54,7 @@ export default function AboutPage() {
         <p>
           サービス開始時の初期データは、運営側が公開情報（民俗誌・地名情報・Wikipedia等のCCライセンスソース）から
           <strong>事実情報のみ</strong>を収集し、独自テンプレートで本文を生成しています。他サイトの本文・口コミ・写真は転載していません。
-          出典URLは内部管理用に保存し、公開画面には表示していません。
+          初期登録データの出典は内部管理しています。確認できた施設の公式情報は、怪談・口コミとは区別してページ内に掲載することがあります。
         </p>
         <p className="mt-3">
           編集方針の詳細は <Link href="/editorial-policy" className="text-accent hover:underline">編集ポリシー</Link> をご覧ください。
